@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMatch AI — Movie Recommendation System</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🎬</div>
+        <div>
+          <h1>CineMatch <span class="accent">AI</span></h1>
+          <p class="subtitle">Hybrid TF-IDF + SVD Collaborative Filtering</p>
+        </div>
+      </div>
+
+      <div class="stats-pills" id="statsPills">
+        <span class="stat-pill">Loading model metrics...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Controls & Mode Switcher -->
+    <section class="controls-panel">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="explore" role="tab" aria-selected="true">
+          Explore Catalog
+        </button>
+        <button class="tab-btn" data-tab="foryou" role="tab" aria-selected="false">
+          For You <span class="badge" id="likedCountBadge">0</span>
+        </button>
+      </div>
+
+      <div class="mode-switcher">
+        <label for="modeSelect">Algorithm:</label>
+        <select id="modeSelect">
+          <option value="hybrid" selected>Hybrid (TF-IDF + SVD)</option>
+          <option value="content">Content-Based (TF-IDF)</option>
+          <option value="collaborative">Collaborative (SVD)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="filter-bar">
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search movies, directors, actors, or themes (e.g. Nolan, multiverse, heist)..."
+          autocomplete="off"
+        />
+      </div>
+      <div class="sort-wrap">
+        <select id="sortSelect" aria-label="Sort movies">
+          <option value="popularity">Sort: Popularity</option>
+          <option value="rating">Sort: Highest Rated</option>
+          <option value="year">Sort: Newest First</option>
+          <option value="title">Sort: A – Z</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="genre-strip" id="genreStrip" aria-label="Filter by genre">
+      <button class="genre-pill active" data-genre="">All Genres</button>
+    </section>
+
+    <!-- Liked Movies Banner (shown in For You tab) -->
+    <section class="liked-banner hidden" id="likedBanner">
+      <div class="liked-banner-header">
+        <div>
+          <h2>Personalized Recommendations</h2>
+          <p id="likedBannerSubtitle">
+            Like a few movies (click the ♥ icon) to tailor recommendations to your taste.
+          </p>
+        </div>
+        <button class="btn-secondary hidden" id="clearLikesBtn">Clear Likes</button>
+      </div>
+      <div class="liked-chips" id="likedChips"></div>
+    </section>
+
+    <!-- Results Grid -->
+    <section class="results-header">
+      <span id="resultsCount">Loading movies...</span>
+    </section>
+
+    <section class="movie-grid" id="movieGrid"></section>
+  </main>
+
+  <!-- Movie Detail & Similar Movies Modal -->
+  <div class="modal-backdrop hidden" id="movieModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>CineMatch AI · Hybrid Movie Recommendation System (FastAPI + scikit-learn TF-IDF &amp; TruncatedSVD)</p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
